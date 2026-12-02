@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: vexora-server
+    runtime: go
+    plan: free
+    rootDir: server
+    buildCommand: go build -trimpath -ldflags="-s -w" -o vexora-server .
+    startCommand: ./vexora-server
+    healthCheckPath: /health
+    envVars:
+      - key: VEXORA_ADMIN_TOKEN
+        generateValue: true
+      - key: VEXORA_CONTENT_FILE
+        value: /tmp/vexora-content.json
