@@ -62,12 +62,22 @@ type server struct {
 	messages    []chatMessage
 	chatSeen    map[string]time.Time
 	chatSent    map[string]time.Time
+	accountsFile string
+	accounts     map[string]accountRecord
+	accountTokens map[string]accountSession
+	authAttempts map[string][]time.Time
 }
 
 func newServer(token, file string) (*server, error) {
 	s := &server{sessions: make(map[string]*session), rooms: make(map[string]*room),
 		content:    content{Items: []string{"¡Bienvenido a VEXORA online!"}},
-		adminToken: token, contentFile: file, now: time.Now}
+		adminToken: token, contentFile: file, now: time.Now,
+		accounts: make(map[string]accountRecord), accountTokens: make(map[string]accountSession),
+		authAttempts: make(map[string][]time.Time)}
+	s.accountsFile = os.Getenv("VEXORA_ACCOUNTS_FILE")
+	if s.accountsFile == "" {
+		if file == "" { s.accountsFile = "data/accounts.json" } else { s.accountsFile = file + ".accounts" }
+	}
 	if file != "" {
 		data, err := os.ReadFile(file)
 		if err != nil && !errors.Is(err, os.ErrNotExist) {
@@ -83,6 +93,9 @@ func newServer(token, file string) (*server, error) {
 		}
 	}
 	if err := s.loadRankings(); err != nil {
+		return nil, err
+	}
+	if err := s.loadAccounts(); err != nil {
 		return nil, err
 	}
 	return s, nil
@@ -121,7 +134,7 @@ func decode(w http.ResponseWriter, r *http.Request, dst any) bool {
 func (s *server) handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
-		reply(w, 200, map[string]string{"status": "ok", "game": "VEXORA", "version": "0.0.2"})
+		reply(w, 200, map[string]string{"status": "ok", "game": "VEXORA", "version": "0.0.5"})
 	})
 	mux.HandleFunc("GET /v1/content", s.getContent)
 	mux.HandleFunc("GET /v1/updates/windows", getUpdate)
@@ -131,7 +144,31 @@ func (s *server) handler() http.Handler {
 	mux.HandleFunc("POST /v1/leave", s.leave)
 	mux.HandleFunc("POST /v1/ranking", s.ranking)
 	mux.HandleFunc("POST /v1/chat", s.chat)
-	return mux
+	mux.HandleFunc("POST /v1/accounts/register", s.registerAccount)
+	mux.HandleFunc("POST /v1/accounts/login", s.loginAccount)
+	mux.HandleFunc("GET /v1/accounts/me", s.accountMe)
+	mux.HandleFunc("POST /v1/accounts/logout", s.logoutAccount)
+	return s.cors(mux)
+}
+
+func (s *server) cors(next http.Handler) http.Handler {
+	allowed := strings.TrimRight(os.Getenv("VEXORA_WEB_ORIGIN"), "/")
+	if allowed == "" { allowed = "https://milanunciosrespo-ai.github.io" }
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		origin := strings.TrimRight(r.Header.Get("Origin"), "/")
+		if origin != "" && origin == allowed {
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+			w.Header().Set("Vary", "Origin")
+			w.Header().Set("Access-Control-Allow-Headers", "Authorization, Content-Type")
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS")
+		}
+		if r.Method == http.MethodOptions {
+			if origin == "" || origin != allowed { http.Error(w, "Origen no permitido", http.StatusForbidden); return }
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 // getUpdate serves a publisher-signed manifest; clients verify its signature.
