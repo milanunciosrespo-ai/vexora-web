@@ -12,3 +12,5 @@ services:
         generateValue: true
       - key: VEXORA_CONTENT_FILE
         value: /tmp/vexora-content.json
+      - key: VEXORA_GOOGLE_CLIENT_ID
+        value: 711949919129-bji6i8b0tv7m6j0pp96aa73vde2oecrm.apps.googleusercontent.com

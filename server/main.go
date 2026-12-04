@@ -51,21 +51,21 @@ type room struct {
 }
 
 type server struct {
-	mu          sync.Mutex
-	sessions    map[string]*session
-	rooms       map[string]*room
-	content     content
-	adminToken  string
-	contentFile string
-	now         func() time.Time
-	rankings    map[string]rankAccount
-	messages    []chatMessage
-	chatSeen    map[string]time.Time
-	chatSent    map[string]time.Time
-	accountsFile string
-	accounts     map[string]accountRecord
+	mu            sync.Mutex
+	sessions      map[string]*session
+	rooms         map[string]*room
+	content       content
+	adminToken    string
+	contentFile   string
+	now           func() time.Time
+	rankings      map[string]rankAccount
+	messages      []chatMessage
+	chatSeen      map[string]time.Time
+	chatSent      map[string]time.Time
+	accountsFile  string
+	accounts      map[string]accountRecord
 	accountTokens map[string]accountSession
-	authAttempts map[string][]time.Time
+	authAttempts  map[string][]time.Time
 }
 
 func newServer(token, file string) (*server, error) {
@@ -76,7 +76,11 @@ func newServer(token, file string) (*server, error) {
 		authAttempts: make(map[string][]time.Time)}
 	s.accountsFile = os.Getenv("VEXORA_ACCOUNTS_FILE")
 	if s.accountsFile == "" {
-		if file == "" { s.accountsFile = "data/accounts.json" } else { s.accountsFile = file + ".accounts" }
+		if file == "" {
+			s.accountsFile = "data/accounts.json"
+		} else {
+			s.accountsFile = file + ".accounts"
+		}
 	}
 	if file != "" {
 		data, err := os.ReadFile(file)
@@ -144,8 +148,8 @@ func (s *server) handler() http.Handler {
 	mux.HandleFunc("POST /v1/leave", s.leave)
 	mux.HandleFunc("POST /v1/ranking", s.ranking)
 	mux.HandleFunc("POST /v1/chat", s.chat)
-	mux.HandleFunc("POST /v1/accounts/register", s.registerAccount)
-	mux.HandleFunc("POST /v1/accounts/login", s.loginAccount)
+	mux.HandleFunc("GET /v1/accounts/config", s.accountConfig)
+	mux.HandleFunc("POST /v1/accounts/google", s.googleAccount)
 	mux.HandleFunc("GET /v1/accounts/me", s.accountMe)
 	mux.HandleFunc("POST /v1/accounts/logout", s.logoutAccount)
 	return s.cors(mux)
@@ -153,7 +157,9 @@ func (s *server) handler() http.Handler {
 
 func (s *server) cors(next http.Handler) http.Handler {
 	allowed := strings.TrimRight(os.Getenv("VEXORA_WEB_ORIGIN"), "/")
-	if allowed == "" { allowed = "https://milanunciosrespo-ai.github.io" }
+	if allowed == "" {
+		allowed = "https://milanunciosrespo-ai.github.io"
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := strings.TrimRight(r.Header.Get("Origin"), "/")
 		if origin != "" && origin == allowed {
@@ -163,7 +169,10 @@ func (s *server) cors(next http.Handler) http.Handler {
 			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS")
 		}
 		if r.Method == http.MethodOptions {
-			if origin == "" || origin != allowed { http.Error(w, "Origen no permitido", http.StatusForbidden); return }
+			if origin == "" || origin != allowed {
+				http.Error(w, "Origen no permitido", http.StatusForbidden)
+				return
+			}
 			w.WriteHeader(http.StatusNoContent)
 			return
 		}
