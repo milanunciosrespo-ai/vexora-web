@@ -15,3 +15,4 @@
 - Google Play: AAB disponible para la prueba cerrada; la publicación pública requiere completar el proceso de pruebas de Play Console.
 
 Creador: vdavidc.
+
