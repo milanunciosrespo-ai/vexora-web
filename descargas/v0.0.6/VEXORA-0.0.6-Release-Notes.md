@@ -2,6 +2,8 @@
 
 ## Novedades
 - El actualizador de Windows muestra «Sin actualizaciones recientes» si no encuentra una versión nueva.
+- Las piezas azules del robot, su brillo y el aura del suelo adoptan el color de traje elegido; también se actualiza la vista previa de los niveles.
+- Los botones del menú están colocados en la columna izquierda, como en la captura indicada.
 - Menú de juego con accesos a tienda e inventario.
 - Pistola, bláster rápido y plasma con diseños, retroceso, destellos y proyectiles diferenciados.
 - Armadura con colores seleccionables, incluido Arcoíris.
