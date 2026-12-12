@@ -1,6 +1,7 @@
 # VEXORA 0.0.6 — actualización multiplataforma
 
 ## Novedades
+- El actualizador de Windows muestra «Sin actualizaciones recientes» si no encuentra una versión nueva.
 - Menú de juego con accesos a tienda e inventario.
 - Pistola, bláster rápido y plasma con diseños, retroceso, destellos y proyectiles diferenciados.
 - Armadura con colores seleccionables, incluido Arcoíris.
@@ -15,4 +16,5 @@
 - Google Play: AAB disponible para la prueba cerrada; la publicación pública requiere completar el proceso de pruebas de Play Console.
 
 Creador: vdavidc.
+
 
