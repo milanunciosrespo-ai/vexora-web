@@ -1,3 +1,3 @@
-635a528cc55992a89b6cedeb2979d533d9ec791dc046310870faa8daac258b7c  VEXORA-Usuarios-Setup-0.0.6.exe
+9e0d1fb532aff94f6a64c6a3721376400b97def6cfc824a61b511c0a82c772c7  VEXORA-Usuarios-Setup-0.0.6.exe
 6f89676a6fcf542536b54b7b8ca4fe4f00af8d4e6dfb20efbcef84abf9d45ffe  VEXORA-0.0.6-Android.apk
-e72a4a9d6951a3f7c9c950fffd8a9301901f15eede80190325ea73c22fa4e595  VEXORA-0.0.6-Linux.tar.gz
+bd82248f194d109019d0de53195e256100dfe00d41d3ca079fddeed6ac27c0a5  VEXORA-0.0.6-Linux.tar.gz
