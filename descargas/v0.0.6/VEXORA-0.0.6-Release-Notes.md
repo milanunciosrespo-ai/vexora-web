@@ -9,6 +9,10 @@
 - Botón Volver que restaura la pantalla anterior y mantiene las opciones elegidas.
 - En Android se abre el juego directamente.
 
+## Actualizador de Windows
+- El canal seguro de actualizaciones automáticas vuelve a estar activo.
+- Si ya tienes una instalación anterior de VEXORA 0.0.6, instala este paquete una vez desde la página de descargas. Las versiones posteriores se comprobarán y descargarán automáticamente.
+
 ## Descargas para jugadores
 - Windows 10 y 11: instalador de usuario.
 - Linux x86_64: paquete comprimido con instalador y desinstalador.
