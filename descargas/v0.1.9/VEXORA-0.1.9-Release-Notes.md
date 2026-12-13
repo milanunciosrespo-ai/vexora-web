@@ -1,10 +1,17 @@
-# VEXORA BETA 0.1.9
+## VEXORA BETA 0.1.9
 
-- Versión beta para Windows 10/11, Linux, Android y web.
-- Escritorio: panel de práctica local desde pausa o Insert.
-- Escritorio: vuelo, eliminación de enemigos y contador infinito visual.
-- Las partidas con trucos no guardan TOPS ni recompensas.
-- Corrección del cierre del panel de práctica.
-- Instalador Linux incluye el módulo de mods.
+Ya disponible para Windows 10/11, Linux, Android y navegador.
 
-Los trucos de práctica pertenecen a la versión Pygame de escritorio. Android y web mantienen su implementación propia.
+- Versión actualizada a BETA 0.1.9.
+- Escritorio: panel de práctica desde pausa o Insert, vuelo y eliminación de enemigos.
+- Contador infinito visual en práctica; no permite compras.
+- Las partidas con trucos no guardan TOPS ni recompensas y los trucos no están disponibles en multijugador.
+- Corregido el cierre del panel de práctica.
+- Paquete Linux con el módulo de mods incluido.
+- Actualizador de Windows con descarga y firma verificadas.
+- Android: APK disponible y actualización publicada en el canal de pruebas internas de Google Play.
+
+Los trucos de práctica pertenecen a la versión de escritorio. Android y web mantienen su implementación propia.
+
+[Descargar VEXORA BETA 0.1.9](https://milanunciosrespo-ai.github.io/vexora-web/descargas/)
+[Jugar en el navegador](https://milanunciosrespo-ai.github.io/vexora-web/jugar/)
