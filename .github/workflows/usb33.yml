@@ -1,0 +1,20 @@
+name: Vexora usb r33
+on:
+  push:
+    branches: [pack-windows-r33]
+    paths: ['.github/workflows/usb33.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          cat parts/usb* > VEXORA-USB-019.zip
+          echo 'e1a1855bef5ee817418e0bdf6a6977b2e3536512ae8208174023e1c012cf73c5  VEXORA-USB-019.zip' | sha256sum -c -
+          gh release upload v0.1.9 VEXORA-USB-019.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
