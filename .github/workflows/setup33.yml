@@ -1,0 +1,20 @@
+name: Vexora setup r33
+on:
+  push:
+    branches: [pack-windows-r33]
+    paths: ['.github/workflows/setup33.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          cat parts/setup* > VEXORA-Usuarios-Setup-0.1.9-r33.exe
+          echo '0623f46adcb4a1ce024dee4aa0a4319816bb0191e93fb480881e5d485aa7f5e2  VEXORA-Usuarios-Setup-0.1.9-r33.exe' | sha256sum -c -
+          gh release upload v0.1.9 VEXORA-Usuarios-Setup-0.1.9-r33.exe
+        env:
+          GH_TOKEN: ${{ github.token }}
