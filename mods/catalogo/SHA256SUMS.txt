@@ -1,0 +1,2 @@
+81d3f9a746329c6633211e1cca8550dfef5794eda5b4a960bc67a0d08badaf14  Jardin-Luminoso.jar
+6ec25e19eefba57b6dca9003768d92caa11fb8c5181c613b9acf1e8111313fd4  Manzana-VEXORA.jar

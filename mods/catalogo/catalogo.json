@@ -1,0 +1,27 @@
+[
+  {
+    "id": "jardin-luminoso",
+    "name": "Jardín Luminoso",
+    "version": "1.0.0",
+    "category": [
+      "mapas",
+      "niveles"
+    ],
+    "author": "vdavidc",
+    "description": "Mapa local con plataformas y núcleos",
+    "file": "Jardin-Luminoso.jar",
+    "sha256": "81d3f9a746329c6633211e1cca8550dfef5794eda5b4a960bc67a0d08badaf14"
+  },
+  {
+    "id": "vdavidc-manzana",
+    "name": "Manzana VEXORA",
+    "version": "1.0.0",
+    "category": [
+      "apariencias"
+    ],
+    "author": "vdavidc",
+    "description": "Apariencia de manzana",
+    "file": "Manzana-VEXORA.jar",
+    "sha256": "6ec25e19eefba57b6dca9003768d92caa11fb8c5181c613b9acf1e8111313fd4"
+  }
+]
