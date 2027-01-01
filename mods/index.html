@@ -19,7 +19,7 @@
 <div class="notice" style="align-items:flex-start"><div><h2>Cómo instalar</h2><ol><li>Descarga el archivo .JAR; no lo ejecutes con Java.</li><li>En la app de VEXORA, abre <b>Más → Mods · JAR</b> (o el menú Mods en las versiones anteriores) y selecciona <b>Abrir carpeta de mods</b>.</li><li>Copia el archivo en la carpeta que abre el juego y pulsa <b>Actualizar lista</b>. Los mapas aparecen en Niveles y las apariencias se aplican al personaje.</li></ol><p>Estos mods son para la aplicación de escritorio compatible; no se instalan directamente en la edición web de Eclipse. <a href="catalogo/SHA256SUMS.txt" style="color:var(--cyan)">Ver huellas SHA-256</a> · <a href="../docs/#mods" style="color:var(--cyan)">Guía de mods</a>.</p></div></div></section>
 <section class="account" id="publicar"><div class="eyebrow">CREADORES</div><h2>Publica tu creación</h2><p>Puedes preparar tu propio mod con la guía y probarlo en VEXORA. El envío público de contenido por cuentas está pendiente de conectar el servidor oficial; no se simula la publicación.</p><a class="button download" href="../docs/#mods">GUÍA PARA CREAR MODS →</a></section>
 <section class="account" id="cuenta">
-<div class="eyebrow">CUENTAS OFICIALES VEXORA</div><h2>Tu cuenta VEXORA</h2><p class="safe" id="account-pending-banner">Registro público pendiente de activación del servidor. Puedes consultar los dos métodos pero no introducir credenciales hasta que esté conectado.</p>
+<div class="eyebrow">CUENTAS OFICIALES VEXORA</div><h2>Tu cuenta VEXORA</h2><p class="safe" id="account-pending-banner">Comprobando conexión con el servidor oficial de VEXORA.</p>
 <p>Elige cómo crear tu cuenta e iniciar sesión. Podrás utilizarla también dentro del juego. No hace falta registrarse para descargar los mods oficiales.</p>
 <p><a href="../privacidad.html" style="color:var(--cyan)">Política de privacidad</a> · <a href="../terminos.html" style="color:var(--cyan)">Términos del servicio</a></p>
 <div class="formbox" style="margin:12px 0 18px"><p class="safe" id="api-status" role="status">Comprobando el servidor oficial...</p>
@@ -70,7 +70,7 @@ q('device-approve').addEventListener('click',async()=>{
 function showAccount(a){if(!a||typeof a.name!=='string'||(typeof a.email!=='string'&&typeof a.username!=='string'))throw Error('Respuesta inválida.');logged=true;profile.textContent='Sesión activa: '+a.name+(a.email?' · '+a.email:'')+(a.admin?' · ADMINISTRADOR DE VEXORA MODS':'');logout.style.display='block';googleStatus.textContent='Cuenta VEXORA conectada.';buttonGate()}
 async function official(){
  const r=await fetch('./accounts-config.json',{cache:'no-store',credentials:'omit',redirect:'error'});if(!r.ok)throw Error('El servidor de cuentas aún no está activado.');
- const d=await r.json();if(d.version!==1||typeof d.endpoint!=='string'||!/^https:\/\/vexora-mods-accounts\.[a-z0-9-]+\.workers\.dev$/.test(d.endpoint))throw Error('Servidor oficial pendiente de activación. No necesitas registrarte para descargar mods.');
+ const d=await r.json();if(d.status!=='online'||d.version!==1||typeof d.endpoint!=='string'||d.endpoint!=="https://pclccmjixavosxkylrda.supabase.co/functions/v1/vexora-accounts")throw Error('Servidor oficial pendiente de activación. No necesitas registrarte para descargar mods.');
  return d.endpoint;
 }
 async function api(path,body=null,token=null){
@@ -97,7 +97,7 @@ async function init(){
  google.accounts.id.initialize({client_id:expectedClient,nonce,callback:credential,auto_select:false});
  googleButton.replaceChildren();google.accounts.id.renderButton(googleButton,{theme:'filled_black',size:'large',shape:'pill',text:'continue_with',logo_alignment:'left',width:Math.min(320,Math.max(200,googleButton.clientWidth||300)),locale:'es'});
  initialized=true;googleStatus.textContent='Continúa con Google; crearemos tu cuenta si es tu primera vez.';
- }catch(e){if(!endpoint)passwordReady=false;if(!endpoint)apiStatus.textContent='Servidor oficial sin activar.';googleStatus.textContent=e.message;initialized=false;nonce=null;googleButton.replaceChildren()}finally{busy=false;buttonGate()}
+ }catch(e){if(!endpoint)passwordReady=false;if(!endpoint)apiStatus.textContent='Servidor oficial sin activar.';q('account-pending-banner').hidden=false;q('account-pending-banner').textContent='No se pudo comprobar el servidor oficial. Inténtalo otra vez.';googleStatus.textContent=e.message;initialized=false;nonce=null;googleButton.replaceChildren()}finally{busy=false;buttonGate()}
 }
 async function credential(res){
  if(busy||logged||!terms.checked||!nonce||!res?.credential)return;
