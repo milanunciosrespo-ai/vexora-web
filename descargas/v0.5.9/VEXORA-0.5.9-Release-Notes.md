@@ -1,3 +1,15 @@
+# VEXORA 0.5.9 · TOPS online (Windows x64, compilación 38)
+
+- Clasificación online de hasta 100 mejores tiempos por modo: Nivel 1, Nivel 2, Fragmentos y Drones, sin Render.
+- Compartir y retirar tus propios récords es voluntario. Consulta la clasificación sin compartir y conserva la lista local si no hay conexión.
+- Vinculación con la cuenta oficial creada en VEXORA Mods. El progreso local permanece separado y no se borra al conectar la cuenta.
+- Instala manualmente `VEXORA-Usuarios-Setup-0.5.9-TOPS.exe`. Se verificó una actualización aislada desde la compilación 37 y una prueba de dos perfiles con el servidor real. El canal automático firmado permanece en build 36; no se ha cambiado su instalador ni su firma.
+- Arena continúa en local/LAN. TOPS online no activa partidas públicas de Arena. Los tiempos son aportados por jugadores, no certificados contra trampas.
+
+[Privacidad](../../privacidad.html)
+
+---
+
 # VEXORA 0.5.9 · Protocolo Eclipse (Windows x64, compilación 36)
 
 - Nuevo nivel 3, Reactor subterráneo, y modo Eclipse con mapas variables, apagones, patrullas y ORÁCULO.
